@@ -1,164 +1,227 @@
-<!--
-Istrome - Single Page Shoes Website (Local Images)
-File: index.html
-Use local images in /assets/images for GitHub Pages compatibility.
--->
-
-<!doctype html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Istrome — Shoes for every step</title>
-  <meta name="description" content="Istrome shoes — clean, comfortable, designed for movement." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Istrome - Premium Shoes</title>
   <style>
-    :root{--brand:#0f172a;--accent:#ff6b6b;--muted:#6b7280;--card:#ffffff;--bg:#f7fafc;--glass: rgba(255,255,255,0.7);--radius:12px;--max-width:1100px;font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0; background:linear-gradient(180deg,var(--bg),#eef2f7); color:var(--brand); display:flex; align-items:center; justify-content:center; padding:24px;}
-    .site{width:100%; max-width:var(--max-width);}
-    header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 6px;}
-    .brand{display:flex; align-items:center; gap:12px}
-    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb86b); display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
-    nav a{margin-left:14px; text-decoration:none; color:var(--brand); font-weight:600}
-    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-top:8px; background:transparent;}
-    .hero-card{background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:0 8px 30px rgba(12,20,35,0.06)}
-    h1{font-size:36px; margin:0 0 10px}
-    p.lead{color:var(--muted); margin:0 0 18px}
-    .cta{display:inline-block; padding:12px 18px; border-radius:10px; background:var(--brand); color:white; text-decoration:none; font-weight:700}
-    .hero-image{border-radius:var(--radius); overflow:hidden; display:block; width:100%; height:100%; object-fit:cover}
-    .section{margin-top:28px}
-    .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px}
-    .card{background:var(--card); padding:12px; border-radius:12px; box-shadow:0 6px 16px rgba(11,20,40,0.05);}
-    .card img{width:100%; height:160px; object-fit:cover; border-radius:8px}
-    .card h3{margin:8px 0 4px; font-size:16px}
-    .price{font-weight:800}
-    .muted{color:var(--muted); font-size:14px}
-    .cart-btn{background:transparent; border:2px solid var(--brand); padding:8px 12px; border-radius:10px; cursor:pointer}
-    .topline{display:flex;gap:8px;align-items:center}
-    footer{margin-top:32px; color:var(--muted); font-size:14px; padding:18px 6px}
-    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.35)}
-    .modal.open{display:flex}
-    .modal-card{width:96%; max-width:720px; background:var(--card); padding:20px; border-radius:12px}
-    @media (max-width:880px){.hero{grid-template-columns:1fr;}.hero-card{order:2}}
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Header */
+    header {
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { margin: 0; font-size: 28px; }
+    nav a { margin-left: 20px; font-weight: bold; color: #fff; transition: color 0.3s; }
+    nav a:hover { color: #ff6600; }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px;
+      background: url('data:image/jpeg;base64,/*BASE64_HERO_IMAGE*/') center/cover no-repeat;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      animation: slideDown 1s ease forwards;
+      opacity: 0;
+    }
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+      animation: fadeIn 2s ease forwards;
+      opacity: 0;
+    }
+    .hero button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff6600;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+    .hero button:hover {
+      transform: scale(1.05);
+      background-color: #e65c00;
+    }
+
+    /* Products Section */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .product-info {
+      padding: 20px;
+    }
+    .product-info h3 { margin-top: 0; font-size: 22px; }
+    .product-info p { margin: 10px 0; color: #777; }
+    .product-info .price { font-weight: bold; font-size: 18px; color: #000; }
+
+    /* Sections */
+    section {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+    section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(-30px); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+      from { opacity: 0; }
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+      .hero h2 { font-size: 36px; }
+      .hero p { font-size: 18px; }
+      .products { padding: 40px 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="site">
-    <header>
-      <div class="brand">
-        <div class="logo">IS</div>
-        <div>
-          <div style="font-weight:800;">Istrome</div>
-          <div style="font-size:12px;color:var(--muted)">Shoes for every step</div>
-        </div>
-      </div>
-      <nav>
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <button id="view-cart" class="cart-btn">Cart (0)</button>
-      </nav>
-    </header>
 
-    <main>
-      <section class="hero">
-        <div class="hero-card">
-          <h1>Move with comfort. Move with style.</h1>
-          <p class="lead">Istrome shoes combine modern design with everyday comfort. Lightweight materials, durable soles, and crafted fits — made for your daily adventures.</p>
-          <a class="cta" href="#products" id="shop-now">Shop Men & Women</a>
-        </div>
+  <header>
+    <h1>Istrome</h1>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-        <div>
-          <img class="hero-image" src="assets/images/hero.jpg" alt="Shoes on table" />
-        </div>
-      </section>
+  <section class="hero">
+    <h2>Step Into Excellence</h2>
+    <p>Discover premium shoes crafted for comfort, style, and performance. Istrome combines modern design with high-quality materials to elevate your every step.</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+  </section>
 
-      <section id="products" class="section">
-        <h2>Popular picks</h2>
-        <div class="grid" id="product-grid"></div>
-      </section>
-
-      <section id="about" class="section">
-        <h2>About Istrome</h2>
-        <p class="muted">Istrome began with a simple idea: make shoes that feel great the moment you put them on. We design, test, and refine each pair to deliver comfort and long-lasting wear. Made with responsibly sourced materials.</p>
-      </section>
-
-      <section id="contact" class="section">
-        <h2>Contact</h2>
-        <p class="muted">Have a question? Email us at <strong>hello@istrome.example</strong> or follow us on Instagram <strong>@istrome</strong>.</p>
-      </section>
-
-    </main>
-
-    <footer>© <span id="year"></span> Istrome. Built with ♥.</footer>
-  </div>
-
-  <div id="modal" class="modal" aria-hidden="true">
-    <div class="modal-card">
-      <div style="display:flex;gap:12px;align-items:flex-start">
-        <img id="modal-img" src="" alt="" style="width:160px;height:140px;object-fit:cover;border-radius:8px" />
-        <div style="flex:1">
-          <h3 id="modal-title"></h3>
-          <div id="modal-desc" class="muted"></div>
-          <div style="margin-top:12px"><strong id="modal-price"></strong></div>
-          <div style="margin-top:14px">
-            <button id="add-to-cart" class="cart-btn">Add to cart</button>
-            <button id="close-modal" style="margin-left:8px" class="cart-btn">Close</button>
-          </div>
-        </div>
+  <section id="products" class="products">
+    <div class="product-card">
+      <img src="data:image/jpeg;base64,/*BASE64_SNEAKER1*/" alt="Everyday Sneaker">
+      <div class="product-info">
+        <h3>Everyday Sneaker</h3>
+        <p>Comfortable knit upper for daily wear.</p>
+        <div class="price">₹3,499</div>
       </div>
     </div>
-  </div>
+    <div class="product-card">
+      <img src="data:image/jpeg;base64,/*BASE64_RUNNER*/" alt="Trail Runner">
+      <div class="product-info">
+        <h3>Trail Runner</h3>
+        <p>Durable soles for rugged terrain.</p>
+        <div class="price">₹4,799</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="data:image/jpeg;base64,/*BASE64_LOAFER*/" alt="Classic Loafer">
+      <div class="product-info">
+        <h3>Classic Loafer</h3>
+        <p>Timeless leather design for work and evenings.</p>
+        <div class="price">₹2,899</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="data:image/jpeg;base64,/*BASE64_SLIDE*/" alt="Sport Slide">
+      <div class="product-info">
+        <h3>Sport Slide</h3>
+        <p>Comfortable slides for quick wear.</p>
+        <div class="price">₹999</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding:40px; max-width:1000px; margin:0 auto; text-align:center;">
+    <h2>About Istrome</h2>
+    <p style="color:#555; font-size:18px; line-height:1.6;">Istrome started with a vision to create shoes that blend premium quality with modern aesthetics. Each pair is designed for comfort, durability, and style, making sure every step you take feels exceptional.</p>
+  </section>
+
+  <section id="contact" style="padding:40px; max-width:1000px; margin:0 auto; text-align:center;">
+    <h2>Contact Us</h2>
+    <p style="color:#555; font-size:18px;">Have questions or want to reach out? Email us at <strong>hello@istrome.example</strong> or follow us on Instagram <strong>@istrome</strong>.</p>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Istrome. All rights reserved.
+  </footer>
 
   <script>
-    const PRODUCTS = [
-      {id:1, name:'Everyday Sneaker', price:3499, image:'assets/images/sneaker1.jpg', desc:'Clean silhouette, breathable knit upper.'},
-      {id:2, name:'Trail Runner', price:4799, image:'assets/images/runner.jpg', desc:'Aggressive tread for unstable terrain.'},
-      {id:3, name:'Classic Loafer', price:2899, image:'assets/images/loafer.jpg', desc:'Timeless leather loafer for work and evenings.'},
-      {id:4, name:'Sport Slide', price:999, image:'assets/images/slide.jpg', desc:'Comfortable slides for quick wear.'},
-      {id:5, name:'Court Sneaker', price:3999, image:'assets/images/court.jpg', desc:'Classic court look with modern cushioning.'},
-      {id:6, name:'Running Pro', price:5599, image:'assets/images/runningpro.jpg', desc:'Lightweight racing shoe built for speed.'}
-    ];
-
-    const grid = document.getElementById('product-grid');
-    function money(x){ return '₹' + x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-    PRODUCTS.forEach(p => {
-      const el = document.createElement('div'); el.className='card';
-      el.innerHTML = `<img src="${p.image}" alt="${p.name}" /><h3>${p.name}</h3><div class="muted">${p.desc}</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><div class="price">${money(p.price)}</div><div><button class="cart-btn" data-id="${p.id}">Add</button><button class="cart-btn" data-view="${p.id}">View</button></div></div>`;
-      grid.appendChild(el);
-    });
-
-    const modal = document.getElementById('modal');
-    const modalImg = document.getElementById('modal-img');
-    const modalTitle = document.getElementById('modal-title');
-    const modalDesc = document.getElementById('modal-desc');
-    const modalPrice = document.getElementById('modal-price');
-    let currentModalId = null;
-
-    document.body.addEventListener('click', e => {
-      if(e.target.matches('[data-view]')){ const id = Number(e.target.getAttribute('data-view')); openModal(id); }
-      if(e.target.matches('[data-id]')){ const id = Number(e.target.getAttribute('data-id')); addToCart(id); }
-    });
-    document.getElementById('close-modal').addEventListener('click', ()=> closeModal());
-    modal.addEventListener('click', (ev)=>{ if(ev.target===modal) closeModal(); });
-    function openModal(id){ const p = PRODUCTS.find(x=>x.id===id); if(!p) return; currentModalId = id; modalImg.src = p.image; modalTitle.textContent = p.name; modalDesc.textContent = p.desc; modalPrice.textContent = money(p.price); modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
-    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); currentModalId = null }
-
-    const CART_KEY = 'istrome_cart_v1';
-    function readCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){return []} }
-    function writeCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCartCount(); }
-    function updateCartCount(){ const c=readCart(); document.getElementById('view-cart').textContent = `Cart (${c.reduce((a,b)=>a+b.qty,0)})`; }
-    function addToCart(id, qty=1){ const cart=readCart(); const item = cart.find(x=>x.id===id); if(item) item.qty+=qty; else cart.push({id,qty}); writeCart(cart); alert('Added to cart'); }
-    document.getElementById('view-cart').addEventListener('click', ()=>{
-      const cart = readCart(); if(!cart.length){ alert('Cart is empty'); return; }
-      const lines = cart.map(ci=>{ const p=PRODUCTS.find(x=>x.id===ci.id); return `${p.name} x ${ci.qty} — ${money(p.price*ci.qty)}` });
-      const total = cart.reduce((s,ci)=>{ const p=PRODUCTS.find(x=>x.id===ci.id); return s + p.price*ci.qty },0);
-      if(confirm(lines.join('\n') + `\n\nTotal: ${money(total)}\n\nProceed to checkout?`)){ localStorage.removeItem(CART_KEY); updateCartCount(); alert('Thank you! (demo checkout)'); }
-    });
-    document.getElementById('add-to-cart').addEventListener('click', ()=>{ if(currentModalId) addToCart(currentModalId); closeModal(); });
     document.getElementById('year').textContent = new Date().getFullYear();
-    updateCartCount();
+
+    // Scroll animations
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
   </script>
+
 </body>
 </html>
